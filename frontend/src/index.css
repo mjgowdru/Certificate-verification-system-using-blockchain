@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-luxury-black: #050505;
+  --color-luxury-charcoal: #111111;
+  --color-luxury-gray: #1A1A1A;
+  --color-luxury-gold: #FFD700;
+  --color-luxury-royalgold: #FFC300;
+  
+  --color-cyber-green: #39FF14;
+  --color-cyber-red: #FF003C;
+
+  --animate-scan: scan 2s linear infinite;
+  --animate-pulse-gold: pulse-gold 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+  @keyframes pulse-gold {
+    0%, 100% { opacity: 1; box-shadow: 0 0 15px rgba(255, 215, 0, 0.5); }
+    50% { opacity: .5; box-shadow: 0 0 5px rgba(255, 215, 0, 0.2); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-luxury-black text-white antialiased selection:bg-luxury-gold selection:text-black;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-luxury-charcoal/80 backdrop-blur-md border border-luxury-gold/20 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.5)];
+  }
+  
+  .neon-text-gold {
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.4);
+  }
+  
+  .scan-line {
+    @apply absolute left-0 right-0 h-1 bg-luxury-gold shadow-[0_0_20px_rgba(255,215,0,0.8)] z-50;
+  }
+
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  }
+}
+
+/* Luxury Grid Background */
+.luxury-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: 
+    linear-gradient(to right, rgba(255, 215, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 215, 0, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Custom Scrollbar for Luxury Theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #FFD700;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FFC300;
+}
