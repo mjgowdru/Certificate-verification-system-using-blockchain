@@ -73,5 +73,7 @@ def verify_certificate_hash(cert_hash):
         is_valid, student_name, timestamp = contract.functions.verifyCertificate(cert_hash).call()
         return is_valid, student_name, timestamp
     except Exception as e:
+        import traceback
+        traceback.print_exc()
         print(f"Blockchain verification error: {e}")
         return False, None, 0

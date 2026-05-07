@@ -27,7 +27,7 @@ const AdminDashboard = () => {
   const [searchError, setSearchError] = useState('');
 
   useEffect(() => {
-    axios.get('http://localhost:5000/stats')
+    axios.get('/api/stats')
       .then(res => setStats(res.data))
       .catch(err => console.error(err));
   }, []);
@@ -37,7 +37,7 @@ const AdminDashboard = () => {
     if (!searchId) return;
     try {
       setSearchError('');
-      const res = await axios.get(`http://localhost:5000/admin/search/${searchId}`);
+      const res = await axios.get(`/api/admin/search/${searchId}`);
       setSearchResult(res.data);
     } catch (err) {
       setSearchResult(null);
@@ -121,7 +121,7 @@ const AdminDashboard = () => {
           {searchResult && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex-1 bg-black/40 rounded-xl border border-luxury-gold/20 p-4 space-y-4">
               <div className="flex items-center gap-4 border-b border-luxury-gold/10 pb-4">
-                <img src={`http://localhost:5000${searchResult.photo_url}`} alt="Student" className="w-12 h-12 rounded-full border border-luxury-gold object-cover" />
+                <img src={`/api${searchResult.photo_url}`} alt="Student" className="w-12 h-12 rounded-full border border-luxury-gold object-cover" />
                 <div>
                   <h4 className="font-bold text-sm text-white uppercase">{searchResult.student_name}</h4>
                   <p className="text-xs text-luxury-gold font-mono">{searchResult.student_id}</p>
@@ -141,19 +141,19 @@ const AdminDashboard = () => {
 
               <div className="grid grid-cols-2 gap-2 mt-4">
                 <a 
-                  href={`http://localhost:5000/admin/download/certificate/${searchResult.student_id}`}
+                  href={`/api/admin/download/certificate/${searchResult.student_id}`}
                   className="w-full py-2 bg-luxury-gold/5 border border-luxury-gold/50 text-luxury-gold rounded-lg flex items-center justify-center gap-1 hover:bg-luxury-gold hover:text-black transition-all text-[10px] font-bold uppercase tracking-widest"
                 >
                   <Download size={12} /> PDF
                 </a>
                 <a 
-                  href={`http://localhost:5000/admin/download/photo/${searchResult.student_id}`}
+                  href={`/api/admin/download/photo/${searchResult.student_id}`}
                   className="w-full py-2 bg-luxury-gold/5 border border-luxury-gold/50 text-luxury-gold rounded-lg flex items-center justify-center gap-1 hover:bg-luxury-gold hover:text-black transition-all text-[10px] font-bold uppercase tracking-widest"
                 >
                   <Download size={12} /> Photo
                 </a>
                 <a 
-                  href={`http://localhost:5000/admin/download/qr/${searchResult.student_id}`}
+                  href={`/api/admin/download/qr/${searchResult.student_id}`}
                   className="w-full py-2 bg-luxury-gold/5 border border-luxury-gold/50 text-luxury-gold rounded-lg flex items-center justify-center gap-1 hover:bg-luxury-gold hover:text-black transition-all text-[10px] font-bold uppercase tracking-widest col-span-2"
                 >
                   <Download size={12} /> QR Code
@@ -161,7 +161,7 @@ const AdminDashboard = () => {
               </div>
 
               <a 
-                href={`http://localhost:5000/admin/download/package/${searchResult.student_id}`}
+                href={`/api/admin/download/package/${searchResult.student_id}`}
                 className="w-full mt-2 py-2 bg-luxury-gold border border-luxury-gold text-black rounded-lg flex items-center justify-center gap-2 hover:bg-luxury-royalgold transition-all text-xs font-black uppercase tracking-widest"
               >
                 <Download size={14} /> Download Full ZIP

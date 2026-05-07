@@ -10,27 +10,31 @@ def generate_certificate_hash(pdf_file_path_or_bytes):
     """
     text_content = ""
     
-    if isinstance(pdf_file_path_or_bytes, bytes):
-        pdf_stream = io.BytesIO(pdf_file_path_or_bytes)
-        with pdfplumber.open(pdf_stream) as pdf:
-            for page in pdf.pages:
-                text = page.extract_text()
-                if text:
-                    text_content += text
-    else:
-        with pdfplumber.open(pdf_file_path_or_bytes) as pdf:
-            for page in pdf.pages:
-                text = page.extract_text()
-                if text:
-                    text_content += text
+    try:
+        if isinstance(pdf_file_path_or_bytes, bytes):
+            pdf_stream = io.BytesIO(pdf_file_path_or_bytes)
+            with pdfplumber.open(pdf_stream) as pdf:
+                for page in pdf.pages:
+                    text = page.extract_text()
+                    if text:
+                        text_content += text
+        else:
+            with pdfplumber.open(pdf_file_path_or_bytes) as pdf:
+                for page in pdf.pages:
+                    text = page.extract_text()
+                    if text:
+                        text_content += text
+    except Exception as e:
+        # Not a valid PDF or failed to parse (e.g. .docx, corrupted pdf)
+        pass
                     
     # Normalize text (remove extra whitespaces, lowercase it to avoid minor formatting differences)
     normalized_text = " ".join(text_content.split()).lower()
     
-    # If no text was found (e.g. image-based PDF), we might just hash the bytes.
+    # If no text was found (e.g. image-based PDF, or parsing failed), we might just hash the bytes.
     # But let's follow the textual instruction and hash the normalized text.
     if not normalized_text:
-        # Fallback to hashing the raw bytes if it's an image-only PDF
+        # Fallback to hashing the raw bytes if it's an image-only PDF or another file type
         if isinstance(pdf_file_path_or_bytes, bytes):
             return hashlib.sha256(pdf_file_path_or_bytes).hexdigest()
         else:

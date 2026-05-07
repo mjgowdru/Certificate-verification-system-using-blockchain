@@ -49,7 +49,7 @@ const UploadCertificate = () => {
     try {
       setTimeout(() => setUploadStep(2), 1500); 
       
-      const response = await axios.post('http://localhost:5000/upload-certificate', formData, {
+      const response = await axios.post('/api/upload-certificate', formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       
@@ -59,7 +59,7 @@ const UploadCertificate = () => {
 
       // Auto-download QR Code
       try {
-        const qrUrl = `http://localhost:5000${responseData.qr_code_url}`;
+        const qrUrl = `/api${responseData.qr_code_url}`;
         const responseImage = await fetch(qrUrl);
         const blob = await responseImage.blob();
         const url = window.URL.createObjectURL(blob);

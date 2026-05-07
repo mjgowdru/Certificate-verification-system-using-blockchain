@@ -39,7 +39,7 @@ const Verification = () => {
         setScanStep(i);
         await new Promise(resolve => setTimeout(resolve, 600));
       }
-      const response = await axios.get(`http://localhost:5000/verify-id/${id}`);
+      const response = await axios.get(`/api/verify-id/${id}`);
       setResult(response.data);
     } catch (err) {
       setResult(err.response?.data || { status: 'ERROR', message: 'Verification node unreachable.' });
@@ -95,7 +95,7 @@ const Verification = () => {
         setScanStep(i);
         await new Promise(resolve => setTimeout(resolve, 600));
       }
-      const response = await axios.post('http://localhost:5000/upload-qr', formData, {
+      const response = await axios.post('/api/upload-qr', formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       setResult(response.data);
@@ -122,7 +122,7 @@ const Verification = () => {
         setScanStep(i);
         await new Promise(resolve => setTimeout(resolve, 800));
       }
-      const response = await axios.post('http://localhost:5000/verify-certificate', formData, {
+      const response = await axios.post('/api/verify-certificate', formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       setResult(response.data);
@@ -241,7 +241,7 @@ const Verification = () => {
                     <div className="flex items-center gap-6 pb-6 border-b border-luxury-gold/20">
                       <div className="w-28 h-28 rounded-full border-4 border-luxury-gold/50 p-1 relative shadow-[0_0_30px_rgba(255,215,0,0.3)] shrink-0 bg-black">
                         {result.details?.photo_url ? (
-                          <img src={`http://localhost:5000${result.details.photo_url}`} alt="Student" className="w-full h-full rounded-full object-cover" />
+                          <img src={`/api${result.details.photo_url}`} alt="Student" className="w-full h-full rounded-full object-cover" />
                         ) : (
                           <div className="w-full h-full rounded-full bg-black/50 flex items-center justify-center"><ImageIcon size={32} className="text-luxury-gold/50" /></div>
                         )}
@@ -275,7 +275,7 @@ const Verification = () => {
                       className="flex-1 bg-luxury-charcoal rounded-xl border border-white/5 overflow-hidden flex items-center justify-center relative min-h-[400px]"
                       onContextMenu={(e) => e.preventDefault()} // Disable right-click
                     >
-                      <Document file={`http://localhost:5000${result.details.pdf_url}`} onLoadSuccess={({numPages}) => setNumPages(numPages)}>
+                      <Document file={`/api${result.details.pdf_url}`} onLoadSuccess={({numPages}) => setNumPages(numPages)}>
                         <Page pageNumber={1} width={400} renderTextLayer={false} renderAnnotationLayer={false} />
                       </Document>
                       
